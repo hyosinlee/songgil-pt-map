@@ -37,6 +37,7 @@
   }
 
   *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
   html,body{height:100%}
   body{
     margin:0;
@@ -45,6 +46,8 @@
     background:var(--bg);
     -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
+    word-break:keep-all;
+    overflow-wrap:break-word;
     overscroll-behavior:none;
   }
   button,input,select,textarea{font:inherit;color:inherit}
@@ -236,12 +239,14 @@
   .trial-badge.off{background:#F2F1EA;color:var(--muted)}
   .heart-btn{
     position:absolute;top:11px;right:10px;width:28px;height:28px;border-radius:50%;
-    border:0;background:transparent;display:grid;place-items:center;color:#C6CCC6;
+    border:0;background:transparent;display:grid;place-items:center;color:#AEB8B1;
     transition:color .15s, background .15s, transform .15s;
   }
   .heart-btn:hover{background:#F5F4EE;color:var(--coral)}
   .heart-btn[aria-pressed="true"]{color:var(--coral)}
   .heart-btn:active{transform:scale(.9)}
+  .heart-btn.inline{position:static;margin-left:auto;flex:0 0 auto;width:26px;height:26px}
+  .heart-btn.inline:hover{background:#F5F4EE}
   .heart-btn svg{width:16px;height:16px}
 
   .empty{
@@ -513,8 +518,8 @@
 
   .style-row{display:grid;grid-template-columns:74px 1fr 32px;align-items:center;gap:9px;margin-bottom:8px}
   .style-row .nm{font-size:12px;font-weight:700;color:var(--ink-2)}
-  .style-track{height:6px;border-radius:3px;background:#EFEEE6;overflow:hidden}
-  .style-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#2BA08C,#0E7C6B)}
+  .style-track{display:block;height:6px;border-radius:3px;background:#EFEEE6;overflow:hidden}
+  .style-fill{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#2BA08C,#0E7C6B)}
   .role-pt .style-fill{background:linear-gradient(90deg,#8A93F0,#4F5BD5)}
   .role-pil .style-fill{background:linear-gradient(90deg,#E0A472,#BE6F38)}
   .style-row .pc{font-size:10.5px;font-weight:800;color:var(--muted);text-align:right}
@@ -676,6 +681,11 @@
     .map-legend span{font-size:9.5px}
     .map-ctrls{right:10px;bottom:10px}
     .pin-label{font-size:10px;padding:2.5px 6px}
+    .pin-label{display:none}
+    .pin.is-active .pin-label{display:flex}
+    .pin{width:30px;height:30px}
+    .pin-dot{width:30px;height:30px;font-size:11px;border-width:2px}
+    .map-hint{font-size:11px;padding:6px 11px;white-space:nowrap}
     .sheet{
       position:absolute;left:0;right:0;bottom:0;top:auto;margin:0;width:100%;
       height:auto;max-height:92dvh;border-radius:22px 22px 0 0;
@@ -756,16 +766,16 @@
     <div class="filter-row">
       <div class="search" id="searchWrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        <input type="search" id="searchInput" placeholder="선생님 이름·센터·지역·스타일 검색" aria-label="선생님 검색" autocomplete="off" />
+        <input type="search" id="searchInput" placeholder="선생님·센터·지역 검색" aria-label="선생님 검색" autocomplete="off" />
         <button class="clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
       </div>
       <div class="loc">
         <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
         <select id="baseSelect" aria-label="거리 기준 위치">
-          <option value="sugung">내 위치 · 수궁동</option>
-          <option value="sindorim">신도림 기준</option>
-          <option value="yeouido">여의도 기준</option>
-          <option value="gangnam">강남 기준</option>
+          <option value="sugung">수궁동</option>
+          <option value="sindorim">신도림</option>
+          <option value="yeouido">여의도</option>
+          <option value="gangnam">강남</option>
         </select>
         <svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m2 3.5 3 3 3-3"/></svg>
       </div>
@@ -815,6 +825,26 @@
               </linearGradient>
             </defs>
             <rect width="1000" height="620" fill="url(#landGrad)"/>
+            <!-- north of the river: 마포 · 용산 -->
+            <g fill="#E9EEE3" opacity=".75">
+              <rect x="60" y="56" width="180" height="118" rx="16"/>
+              <rect x="300" y="64" width="214" height="88" rx="16"/>
+              <rect x="600" y="44" width="180" height="112" rx="16"/>
+              <rect x="820" y="84" width="140" height="92" rx="16"/>
+            </g>
+            <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity=".9">
+              <path d="M0,190 H1000" stroke-width="7"/>
+              <path d="M0,92 H1000" stroke-width="5"/>
+              <path d="M250,36 V250" stroke-width="7"/>
+              <path d="M560,36 V256" stroke-width="6"/>
+              <path d="M882,36 V252" stroke-width="7"/>
+            </g>
+            <ellipse cx="424" cy="116" rx="44" ry="24" fill="#DDE8D2"/>
+            <g fill="#A9B4A7" font-size="14" font-weight="700" letter-spacing=".6">
+              <text x="118" y="160">마포</text>
+              <text x="620" y="138">용산</text>
+              <text x="306" y="62">서울역</text>
+            </g>
             <!-- parks -->
             <ellipse cx="352" cy="524" rx="46" ry="30" fill="#DBE7D1"/>
             <ellipse cx="905" cy="500" rx="52" ry="34" fill="#DBE7D1"/>
@@ -832,7 +862,7 @@
             <path d="M-40,258 C120,292 260,346 420,336 C540,328 600,300 700,312 C820,326 930,326 1040,300" fill="none" stroke="#E4EFF6" stroke-width="88" stroke-linecap="round"/>
             <path d="M-40,258 C120,292 260,346 420,336 C540,328 600,300 700,312 C820,326 930,326 1040,300" fill="none" stroke="url(#waterGrad)" stroke-width="66" stroke-linecap="round"/>
             <!-- island -->
-            <ellipse cx="520" cy="332" rx="46" ry="21" fill="#EDF0E7" stroke="#D8E2D6" stroke-width="2"/>
+            <ellipse cx="520" cy="332" rx="46" ry="21" fill="#E9EFDF" stroke="#C4D1BE" stroke-width="2.5"/>
             <!-- roads -->
             <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
               <path d="M0,470 C220,462 420,474 640,466 C800,460 920,468 1000,462" stroke-width="9"/>
@@ -852,8 +882,8 @@
               <path d="M842,306 L842,340"/>
             </g>
             <!-- labels -->
-            <g fill="#B3BEB3" font-size="15" font-weight="700" letter-spacing=".4">
-              <text x="36" y="466">구로·수궁동</text>
+            <g fill="#A3AFA2" font-size="14" font-weight="700" letter-spacing=".4">
+              <text x="56" y="466">구로·수궁동</text>
               <text x="296" y="424">신도림</text>
               <text x="566" y="300">여의도</text>
               <text x="744" y="352">강남·역삼</text>
@@ -892,7 +922,7 @@
     <div class="plan-wrap">
       <header class="plan-head">
         <span class="eyebrow">예비창업패키지 · 사업 요약 v0.1</span>
-        <h1>"병원"이 아니라 <em>선생님</em>으로 고르는 재활 —<br/>손끝의 실력을 지도 위에</h1>
+        <h1>"병원"이 아니라 <em>선생님</em>으로 고르는 재활 — 손끝의 실력을 지도 위에</h1>
         <p class="lede">
           네이버·카카오 지도 리뷰는 시설 단위로만 쌓입니다. 정작 내 몸을 봐주는 사람이 누구인지,
           어떤 손길을 쓰는지는 알 수 없죠. <strong>손길</strong>은 물리치료사·PT 선생님 개인의
@@ -1102,7 +1132,7 @@
   const AREAS = {
     sugung:   { name: '수궁동', full: '구로구 수궁동', lat: 37.4927, lng: 126.8238, x: 22,   y: 68 },
     sindorim: { name: '신도림', full: '구로구 신도림동', lat: 37.5088, lng: 126.8913, x: 44,   y: 61 },
-    yeouido:  { name: '여의도', full: '영등포구 여의도동', lat: 37.5219, lng: 126.9245, x: 52,  y: 48.7 },
+    yeouido:  { name: '여의도', full: '영등포구 여의도동', lat: 37.5219, lng: 126.9245, x: 48.5,  y: 56.9 },
     gangnam:  { name: '강남', full: '강남구 역삼동', lat: 37.4980, lng: 127.0276, x: 87,   y: 61 }
   };
 
@@ -1159,7 +1189,7 @@
       id: 'lee-haneul', name: '이하늘', role: '물리치료사', gender: 'f',
       center: '여의도 더편한재활의원', type: '의원', area: 'yeouido',
       addr: '여의나루역 2번 출구 도보 3분',
-      lat: 37.5226, lng: 126.9260, x: 50.4, y: 52.0, lp: 'top',
+      lat: 37.5226, lng: 126.9260, x: 49.6, y: 50.2, lp: 'top',
       years: 11, rating: 4.9, reviewCount: 104,
       styles: [{ name: '도수치료', v: 96 }, { name: '체형교정', v: 80 }, { name: '산전산후', v: 70 }],
       certs: ['물리치료사 면허 (보건복지부)', 'Mulligan Concept Part A·B', '산전산후 재활 과정 수료'],
@@ -1239,7 +1269,7 @@
       id: 'yoon-sora', name: '윤소라', role: '재활 필라테스', gender: 'f',
       center: '여의도 밸런스필라테스', type: '센터', area: 'yeouido',
       addr: '여의도역 5번 출구 도보 4분 · 소수 정원',
-      lat: 37.5210, lng: 126.9228, x: 54.6, y: 53.2, lp: 'right',
+      lat: 37.5210, lng: 126.9228, x: 55.6, y: 53.6, lp: 'right',
       years: 8, rating: 4.8, reviewCount: 71,
       styles: [{ name: '체형교정', v: 90 }, { name: '산전산후', v: 88 }, { name: '근막이완', v: 60 }],
       certs: ['필라테스 국제지도자 (PMI)', '재활필라테스 지도자', '산전산후 필라테스'],
@@ -1298,7 +1328,7 @@
       id: 'kang-taeu', name: '강태우', role: 'PT 트레이너', gender: 'm',
       center: '여의도 러너스랩', type: '센터', area: 'yeouido',
       addr: '여의도역 3번 출구 도보 5분 · 러닝 트랙 보유',
-      lat: 37.5231, lng: 126.9219, x: 49.2, y: 55.2, lp: 'bottom',
+      lat: 37.5231, lng: 126.9219, x: 51.4, y: 56.2, lp: 'bottom',
       years: 9, rating: 4.8, reviewCount: 54,
       styles: [{ name: '스포츠재활', v: 96 }, { name: '체형교정', v: 60 }],
       certs: ['생활스포츠지도사 1급', '러닝 코치 2급', 'FMS Level 1'],
@@ -1535,7 +1565,9 @@
         '<div class="thumb">' + t.name.charAt(0) + '<span class="online"></span></div>' +
         '<div class="tbody">' +
           '<div class="trow"><h3>' + t.name + '</h3><span class="role-pill ' + rc + '">' + t.role + '</span>' +
-            '<span style="margin-left:auto;font-size:10.5px;font-weight:800;color:var(--teal)">' + fmtDistance(t.dist) + '</span>' +
+            '<button class="heart-btn inline" type="button" data-heart="' + t.id + '" aria-pressed="' + saved + '" aria-label="' + t.name + ' 찜하기">' +
+              '<svg viewBox="0 0 24 24" fill="' + (saved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 7 3.6C19 15.6 12 20 12 20Z"/></svg>' +
+            '</button>' +
           '</div>' +
           '<div class="tcenter">' + t.center + ' · ' + AREAS[t.area].name + '</div>' +
           '<div class="ttags">' + tags + '</div>' +
@@ -1543,13 +1575,10 @@
             '<span class="star">★ <b>' + t.rating.toFixed(1) + '</b></span>' +
             '<span class="sep"></span><span>후기 ' + t.reviewCount + '</span>' +
             '<span class="sep"></span><span>경력 ' + t.years + '년</span>' +
-            '<span class="sep"></span><span>' + t.hours.split('·')[0].trim() + '</span>' +
+            '<span class="sep"></span><span class="dist">' + fmtDistance(t.dist) + '</span>' +
           '</div>' +
           '<div>' + trial + '</div>' +
         '</div>' +
-        '<button class="heart-btn" type="button" data-heart="' + t.id + '" aria-pressed="' + saved + '" aria-label="' + t.name + ' 찜하기">' +
-          '<svg viewBox="0 0 24 24" fill="' + (saved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 7 3.6C19 15.6 12 20 12 20Z"/></svg>' +
-        '</button>' +
       '</div>';
     }).join('');
   }
@@ -2160,6 +2189,10 @@
   renderAll();
   applyTransform();
   handleHash();
+
+  if (window.innerWidth < 960) {
+    $('#mapHint').textContent = '핀을 눌러 프로필 확인';
+  }
 
   // hide hint after first interaction
   setTimeout(function () { $('#mapHint').classList.add('hide'); }, 9000);
